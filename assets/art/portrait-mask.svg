@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 1402" preserveAspectRatio="none">
+  <!-- Organic (watercolor-bleed) edge for the desktop portrait: an ellipse
+       around the face whose outline is displaced by fractal noise so curls
+       dissolve irregularly before the headline column. -->
+  <filter id="bleed" x="-25%" y="-25%" width="150%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="12"/>
+  </filter>
+  <ellipse cx="471" cy="617" rx="490" ry="820" fill="#fff" filter="url(#bleed)"/>
+</svg>
