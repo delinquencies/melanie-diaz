@@ -5,19 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Melanie Diaz | Rizos y pelo rizado en Baytown y Houston | Estilista boricua</title>
 
-  <link rel="preload" href="/melanie.jpg" as="image" fetchpriority="high" />
+  <link rel="preload" href="../assets/fonts/fraunces-italic-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/epilogue-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="../assets/art/curly-woman-640.webp 640w, ../assets/art/curly-woman-1122.webp 1122w"
+        imagesizes="(min-width: 960px) min(82vw, 1310px), (min-width: 600px) min(120vw, 1152px), min(140vw, 724px)" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <meta name="theme-color" content="#F8F3E8" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
   <link rel="alternate" hreflang="en" href="https://www.melanie-diaz.com/" />
   <link rel="alternate" hreflang="es" href="https://www.melanie-diaz.com/es/" />
   <link rel="alternate" hreflang="x-default" href="https://www.melanie-diaz.com/" />
@@ -155,393 +154,83 @@
     ]
   }
   </script>
+  <script src="../js/site.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="page">
 
-<header class="site-header" id="siteHeader">
-  <div class="container nav">
-    <a href="#main" class="brand">Melanie Diaz</a>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="./" aria-label="Melanie Díaz — inicio">Melanie Díaz</a>
 
-    <div class="nav-right">
-      <a class="lang-link" href="/" hreflang="en" lang="en">English</a>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
 
-      <button
-        class="nav-toggle"
-        id="navToggle"
-        type="button"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-        aria-controls="mobileMenu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-
-    <nav class="nav-links" id="mobileMenu">
-      <a href="#services">Servicios</a>
-      <a href="#about">Sobre Melanie</a>
-      <a href="#gallery">Galería</a>
-      <a href="#book">Contacto</a>
+    <nav class="site-nav" id="siteNav" aria-label="Principal" data-collapsible>
+      <ul class="site-nav__links">
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="#portfolio">Portafolio</a></li>
+          <li><a href="#about">Sobre mí</a></li>
+          <li><a href="#reviews">Reseñas</a></li>
+      </ul>
+      <a class="site-nav__lang" href="/" hreflang="en" lang="en"
+         aria-label="English">EN</a>
+      <a class="btn site-nav__book" href="https://book.heygoldie.com/BRUJAS" aria-label="Reserva una cita con Melanie en Goldie (abre el sitio de reservas)">Reservar cita</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main id="main" tabindex="-1">
-
-  <section class="hero" id="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-sparkle" aria-hidden="true"></div>
-
-    <div class="container hero-inner">
-      <div class="hero-content">
-        <p class="eyebrow hero-reveal hero-reveal-1">
-          Especialista en pelo rizado y rizos
-        </p>
-
-        <h1 class="hero-name hero-reveal hero-reveal-2">
-          <span>Melanie</span>
-          <span>Diaz</span>
-        </h1>
-
-        <p class="hero-copy hero-reveal hero-reveal-3">
-          Cortes y estilo con cariño para rizos y confianza—con base en Baytown, también para quien viene de Gran Houston y alrededores.
-        </p>
-
-        <div class="hero-actions hero-reveal hero-reveal-4">
-          <a href="https://book.heygoldie.com/BRUJAS" class="btn btn-primary">Reservar</a>
-          <a href="#services" class="btn btn-secondary">Ver servicios</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="section section-light">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow eyebrow-dark">Servicios</p>
-        <h2>Lo que ofrece Melanie</h2>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__art hero__portrait" aria-hidden="true">
+        <img src="../assets/art/curly-woman-1122.webp"
+             srcset="../assets/art/curly-woman-640.webp 640w, ../assets/art/curly-woman-1122.webp 1122w"
+             sizes="(min-width: 960px) min(82vw, 1310px), (min-width: 600px) min(120vw, 1152px), min(140vw, 724px)"
+             width="1122" height="1402" alt="" fetchpriority="high" decoding="async" />
       </div>
 
-      <div class="services-rail-wrap">
-        <div class="services-rail" id="servicesRail">
-          <article class="service-card service-slide">
-            <h3>Corte en seco para rizos</h3>
-            <p>Forma y equilibrio para tus rizos. Corte en pelo seco—sin lavado ni peinado incluido.</p>
-            <span class="price">desde $50 (1 h)</span>
-          </article>
-
-          <article class="service-card service-slide">
-            <h3>Corte</h3>
-            <p>Corte de precisión para pelo rizado, ondulado o lacio. Sin lavado ni peinado incluido.</p>
-            <span class="price">desde $50 (40 min)</span>
-          </article>
-
-          <article class="service-card service-slide">
-            <h3>Corte rizado + definición</h3>
-            <p>Corte con lavado, hidratación, productos para definir rizos y secado con difusor.</p>
-            <span class="price">desde $100 (2 h)</span>
-          </article>
-
-          <article class="service-card service-slide">
-            <h3>Silk press + recorte</h3>
-            <p>Alisado suave para pelo natural—acabado lacio y brillante sin relajante químico. Incluye champú, secado, recorte y plancha.</p>
-            <span class="price">desde $100 (1 h 30 min)</span>
-          </article>
-
-          <article class="service-card service-slide">
-            <h3>Champú tratamiento</h3>
-            <p>Lavado según tu necesidad: hidratación, reparación, purificación o equilibrio.</p>
-            <span class="price">desde $25 (15 min)</span>
-          </article>
-
-          <article class="service-card service-slide">
-            <h3>Relajante</h3>
-            <p>Servicio de relajante para alisar, calmar el frizz y dejar el pelo manejable y con brillo.</p>
-            <span class="price">desde $150 (2 h 15 min)</span>
-          </article>
-
-          <article class="service-card service-slide">
-            <h3>Secado con lavado</h3>
-            <p>Champú, acondicionador y brushing.</p>
-            <span class="price">desde $50 (1 h)</span>
-          </article>
-        </div>
-      </div>
-
-      <div class="section-cta services-cta-center">
-        <a href="https://book.heygoldie.com/BRUJAS" class="btn btn-dark">Reserva tu cita</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="section section-dark">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <p class="eyebrow">Sobre Melanie</p>
-        <h2>Cuidado, estilo y pelo sano primero</h2>
-        <p>
-          Melanie es boricua y lleva toda la vida con sus propios rizos, mucho antes de trabajar en el salón. Lleva dos años de experiencia profesional y muchas clientas contentas; trae esa misma cercanía a cada persona en la silla.
-        </p>
-        <p>
-          Con base en Baytown y recibiendo gente de Gran Houston y alrededores, busca una experiencia cálida y personal: cuidado del pelo que se siente casi como un ritual de bienestar—sin prisa, contigo al centro.
-        </p>
-        <p>
-          ¿Lista o listo para tu visita? Reserva en línea o escribe por el formulario de contacto.
-        </p>
-
-        <a href="https://book.heygoldie.com/BRUJAS" class="btn btn-primary">Reservar</a>
-      </div>
-
-      <div class="about-panel">
-        <ul>
-          <li>Raíces boricua y rizos de por vida</li>
-          <li>Dos años de experiencia, clientas felices</li>
-          <li>Atención personal, tipo ritual de bienestar</li>
-          <li>Rizos y estilo · Baytown y más allá</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery" class="section section-light gallery-section">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow eyebrow-dark">Galería</p>
-        <h2>Un vistazo al trabajo</h2>
-      </div>
-
-      <div class="gallery-shell">
-        <div class="gallery-feature">
-          <img
-            id="galleryMainImage"
-            src="/Curls.jpg"
-            alt="Trabajo destacado en pelo rizado por Melanie Diaz"
-          />
-          <video
-            id="galleryMainVideo"
-            class="gallery-main-video"
-            playsinline
-            muted
-            loop
-            preload="metadata"
-            aria-label="Vídeo de la galería"
-          ></video>
-        </div>
-
-        <div class="gallery-thumbs" id="galleryThumbs">
-          <button
-            class="gallery-thumb is-active"
-            type="button"
-            data-full="/Curls2.jpg"
-            data-alt="Peinado rizado"
-            aria-label="Ver imagen 1 de la galería"
-          >
-            <img src="/Curls2.jpg" alt="Peinado rizado">
-          </button>
-
-          <button
-            class="gallery-thumb"
-            type="button"
-            data-full="/SilkPress2.jpg"
-            data-alt="Peinado silk press"
-            aria-label="Silk press"
-          >
-            <img src="/SilkPress2.jpg" alt="">
-          </button>
-
-          <button
-            class="gallery-thumb"
-            type="button"
-            data-full="/SilkPress3.jpg"
-            data-alt="Silk press en proceso"
-            aria-label="Silk press en proceso"
-          >
-            <img src="/SilkPress3.jpg" alt="Silk press en proceso">
-          </button>
-
-          <button
-            class="gallery-thumb"
-            type="button"
-            data-full="/SilkPressFinal.jpg"
-            data-alt="Silk press terminado"
-            aria-label="Ver imagen 4 de la galería"
-          >
-            <img src="/SilkPressFinal.jpg" alt="">
-          </button>
-
-          <button
-            class="gallery-thumb gallery-thumb-video"
-            type="button"
-            data-full="/Final.mp4"
-            data-is-video="true"
-            data-alt="Rizos naturales — vídeo corto"
-            aria-label="Reproducir vídeo: rizos naturales"
-          >
-            <img src="/SilkPressFinal.jpg" alt="" loading="lazy" decoding="async">
-            <span class="gallery-thumb-play" aria-hidden="true">▶</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="book" class="section section-book contact-section">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow eyebrow-dark">Contacto</p>
-        <h2>Te esperamos en la silla</h2>
-        <p class="contact-intro">
-          Reserva en línea cuando quieras, o escribe aquí si tienes una pregunta—Melanie te responderá lo antes posible.
-        </p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-form-card">
-          <form
-            id="contactForm"
-            class="contact-form"
-            action="https://formspree.io/f/xgonljwj"
-            method="POST"
-          >
-            <input type="hidden" name="_subject" value="Consulta web Melanie Diaz (español)">
-
-            <div class="form-row">
-              <label for="name">Nombre</label>
-              <input id="name" name="name" type="text" placeholder="Tu nombre" required autocomplete="name">
-            </div>
-
-            <div class="form-row">
-              <label for="email">Correo</label>
-              <input id="email" name="email" type="email" placeholder="tu@correo.com" required autocomplete="email">
-            </div>
-
-            <div class="form-row">
-              <label for="phone">Teléfono</label>
-              <input id="phone" name="phone" type="tel" placeholder="(555) 555-5555" autocomplete="tel">
-            </div>
-
-            <div class="form-row">
-              <label for="service">Servicio</label>
-              <select id="service" name="service">
-                <option value="">Elige un servicio</option>
-                <option value="curly-dry-cut">Corte en seco para rizos</option>
-                <option value="haircut">Corte</option>
-                <option value="curly-cut-define">Corte rizado + definición</option>
-                <option value="silk-press-trim">Silk press + recorte</option>
-                <option value="shampoo">Champú tratamiento</option>
-                <option value="relaxer">Relajante</option>
-                <option value="blowdry-wash">Secado con lavado</option>
-              </select>
-            </div>
-
-            <div class="form-row">
-              <label for="message">Mensaje</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                placeholder="Cuéntale a Melanie sobre tu pelo y lo que buscas."
-                required
-              ></textarea>
-            </div>
-
-            <div class="form-actions">
-              <button id="formSubmitBtn" type="submit" class="btn btn-primary">
-                Enviar mensaje
-              </button>
-
-              <a
-                href="https://www.instagram.com/brujassb"
-                class="btn btn-secondary-dark"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Instagram
-              </a>
-            </div>
-
-            <p id="formStatus" class="form-status" aria-live="polite"></p>
-          </form>
-        </div>
-
-        <div class="contact-info-card">
-          <div class="contact-info-block">
-            <h3>Baytown · 77521</h3>
-            <p>
-              Con base en Baytown—atiende comunidades cercanas y Gran Houston. La dirección exacta se comparte al reservar.
-            </p>
-          </div>
-
-          <div class="contact-map">
-            <iframe
-              title="Mapa del área 77521, Baytown, Texas"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-95.06%2C29.70%2C-94.88%2C29.88&amp;layer=mapnik"
-              width="600"
-              height="450"
-              style="border:0;"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-            <p class="contact-map-link">
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=77521+Baytown%2C+TX" target="_blank" rel="noopener noreferrer">Abrir mapa en Google Maps</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p class="footer-name">Melanie Diaz</p>
-    <p class="footer-tag">Rizos y pelo rizado</p>
-
-    <div class="footer-social">
-      <a href="https://instagram.com/brujassb" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" class="social-icon" aria-hidden="true">
-          <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm5 5.2A4.8 4.8 0 1 1 7.2 12 4.81 4.81 0 0 1 12 7.2zm6.2-.9a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1zM12 9a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/>
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow">Melanie Díaz</p>
+        <h1 class="hero__title" id="heroTitle"><span>Pelo, Cultura</span> <span>&amp; Raíces</span></h1>
+        <svg class="hero__brush" viewBox="0 0 330 26" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="brushInk" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#E5A33B" stop-opacity=".0"/>
+              <stop offset=".12" stop-color="#D9772C"/>
+              <stop offset=".6" stop-color="#C2461F"/>
+              <stop offset="1" stop-color="#8E2A1C"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#brushInk)" d="M1 18.2C60 14.6 140 10.6 222 7.4c36-1.4 72-2.9 105-3.9 1.4 0 1.8 1.1.5 1.6-32 3.6-72 7.4-112 10.6C148 21 76 24.6 3 23.3c-2.3-.1-3.6-4.5-2-5.1z"/>
+          <path fill="#C2461F" opacity=".5" d="M64 24.6c50-2.6 120-6.8 184-11.2 18-1.2 36-2.5 52-3.5.8 0 1 .7.2.9-46 5.6-122 12.2-236 15.1-1.2 0-1.3-1.2 0-1.3z"/>
         </svg>
-      </a>
+        <p class="hero__lede">Arte capilar inspirado en la identidad boricua, la textura y la belleza de nuestras raíces.</p>
+        <a class="btn hero__cta" href="https://book.heygoldie.com/BRUJAS" aria-label="Reserva una cita con Melanie en Goldie (abre el sitio de reservas)">Reservar cita <svg class="btn__arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
 
-      <a href="https://tiktok.com/@rizozs" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" class="social-icon" aria-hidden="true">
-          <path d="M16.6 3c.3 2.2 1.9 4 4.1 4.3v3.1c-1.7 0-3.3-.5-4.7-1.4v6.1a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.1.1v3.2a2.9 2.9 0 1 0 2.9 2.9V3h2.7z"/>
-        </svg>
-      </a>
-    </div>
+      <div class="hero__art hero__branch" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 960px)"
+                  srcset="../assets/art/flamboyan-branch-760.webp 760w, ../assets/art/flamboyan-branch-1448.webp 1448w"
+                  sizes="min(50vw, 800px)" />
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+               width="1448" height="1086" alt="" decoding="async" />
+        </picture>
+      </div>
 
-    <div class="footer-divider"></div>
-    <p class="footer-linkhub">
-      <a href="/links/">Links — reserva, menú y redes</a>
-    </p>
-    <p class="footer-lang" lang="en">
-      <a href="/" hreflang="en">English site</a>
-      <span class="footer-lang-sep" aria-hidden="true"> · </span>
-      <span class="footer-lang-muted">Same salon—full site in English.</span>
-    </p>
-    <p class="footer-copy">© 2026 Melanie Diaz · Baytown, Texas</p>
-  </div>
-</footer>
+      <div class="hero__art hero__morro" aria-hidden="true">
+        <img src="../assets/art/el-morro-900.webp"
+             srcset="../assets/art/el-morro-900.webp 900w, ../assets/art/el-morro-1400.webp 1400w"
+             sizes="(min-width: 960px) min(60vw, 956px), (min-width: 600px) min(107vw, 1024px), min(113vw, 587px)"
+             width="1774" height="887" alt="" decoding="async" />
+      </div>
+    </section>
 
-<div class="modal-backdrop" id="successModal" aria-hidden="true">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">×</button>
+    <!-- Phase 3: Services, Portfolio, About, Reviews, final booking, footer -->
+    <div class="phase-note" id="services" aria-hidden="true"></div>
+  </main>
 
-    <p class="modal-eyebrow">Mensaje enviado</p>
-    <h3 id="modalTitle">Gracias</h3>
-    <p class="modal-copy">
-      Tu mensaje llegó bien. Melanie se pondrá en contacto contigo pronto.
-    </p>
-
-    <button class="btn btn-dark" id="modalOkay" type="button">Listo</button>
-  </div>
 </div>
-<script src="/script.js"></script>
-
 </body>
 </html>
