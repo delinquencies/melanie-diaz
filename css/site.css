@@ -1157,6 +1157,205 @@ a { color: inherit; }
   .ft__legal { font-size: max(12px, calc(13.5 * var(--u))); }
 }
 
+/* ==========================================================================
+   Motion (Phase 4)
+   Everything below runs only for people who have not asked for reduced
+   motion. Reveal animations fill backwards only, so once they finish the
+   element is back on its normal styles (hover states keep working). Section
+   reveals are held at their first frame by `.motion` (added by site.js) until
+   the section scrolls into view; without JS everything simply plays at load,
+   so nothing can be left hidden. Booking buttons are never hidden.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --ease-paint: cubic-bezier(.35, 0, .15, 1);
+  }
+
+  @keyframes rise { from { opacity: 0; translate: 0 .55em; } }
+  @keyframes rise-art { from { opacity: 0; translate: 0 28px; } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes settle { from { scale: 1.05; } }
+  @keyframes branch-in { from { opacity: 0; rotate: -5deg; } }
+  @keyframes sway { to { rotate: 1.4deg; } }
+  @keyframes unveil { from { clip-path: inset(100% 0 0 0 round 6px); } }
+  /* Watercolor reveals: a soft-edged mask sweeps or blooms open. Base state
+     (set below) is the fully revealed mask. */
+  @keyframes wipe { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+  @keyframes bloom { from { -webkit-mask-size: 0% 0%; mask-size: 0% 0%; } }
+  @keyframes drift { from { translate: var(--dx0, 0) var(--dy0, 0); } to { translate: var(--dx1, 0) var(--dy1, 0); } }
+
+  .hero__brush,
+  .svc__wash,
+  .ab__bridge,
+  .rv__wave,
+  .cta__wash {
+    -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+    mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+    -webkit-mask-size: 250% 100%;
+    mask-size: 250% 100%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  /* The wave is mirrored with scaleX(-1); sweep the mask the other way so on
+     screen it still rolls in from the left. */
+  .rv__wave {
+    -webkit-mask-image: linear-gradient(270deg, #000 44%, transparent 56%);
+    mask-image: linear-gradient(270deg, #000 44%, transparent 56%);
+  }
+  .ab__clouds,
+  .ab__texas,
+  .cta__flower {
+    -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent);
+    mask-image: radial-gradient(closest-side, #000 60%, transparent);
+    -webkit-mask-size: 300% 300%;
+    mask-size: 300% 300%;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* ---- Hero: plays on load. The portrait (the LCP image) is never faded,
+     only eased in scale, so it paints at once. ---- */
+  .hero__portrait img { animation: settle 1.8s var(--ease) backwards; }
+  .hero__eyebrow { animation: rise .8s var(--ease) .1s backwards; }
+  .hero__title span { animation: rise .9s var(--ease) .2s backwards; }
+  .hero__title span + span { animation-delay: .34s; }
+  .hero__brush { animation: wipe 1.1s var(--ease-paint) .7s backwards; }
+  .hero__lede { animation: rise .9s var(--ease) .48s backwards; }
+  .hero__morro img { animation: rise-art 1.3s var(--ease) .25s backwards; }
+  .hero__branch img {
+    animation:
+      branch-in 1.5s var(--ease) .35s backwards,
+      sway 7s ease-in-out 1.85s infinite alternate;
+  }
+
+  /* ---- Sections: held until in view ---- */
+  .motion :is(.svc, .pf, .ab, .rv, .cta, .site-footer):not(.is-in) * {
+    animation-play-state: paused !important;
+  }
+
+  :is(.svc, .pf, .ab, .rv) :is(.eyebrow, .section__title, .pf__link) {
+    animation: rise .8s var(--ease) backwards;
+  }
+  :is(.svc, .pf, .ab, .rv) .section__title { animation-delay: .1s; }
+  .pf__link { animation-delay: .2s; }
+
+  .svc__item:nth-child(1) { --i: 0; }
+  .svc__item:nth-child(2) { --i: 1; }
+  .svc__item:nth-child(3) { --i: 2; }
+  .svc__item:nth-child(4) { --i: 3; }
+  .svc__item:nth-child(5) { --i: 4; }
+  .svc__wash { animation: wipe 1s var(--ease-paint) calc(.15s + var(--i) * .09s) backwards; }
+  .svc__icon { animation: rise .7s var(--ease) calc(.4s + var(--i) * .09s) backwards; }
+  .svc__label { animation: fade .7s ease calc(.5s + var(--i) * .09s) backwards; }
+
+  .pf__item:nth-child(1) { --i: 0; }
+  .pf__item:nth-child(2) { --i: 1; }
+  .pf__item:nth-child(3) { --i: 2; }
+  .pf__item { animation: unveil 1.1s var(--ease-paint) calc(.15s + var(--i) * .12s) backwards; }
+  .pf__item img {
+    animation: settle 1.6s var(--ease) calc(.15s + var(--i) * .12s) backwards;
+    transition: scale .8s var(--ease);
+  }
+  .pf__item:hover img { scale: 1.035; }
+
+  .ab__lede { animation: rise .8s var(--ease) .2s backwards; }
+  .ab__toggle { animation: fade .8s ease .35s backwards; }
+  .ab__clouds { animation: bloom 1.8s var(--ease-paint) .1s backwards; }
+  .ab__bridge { animation: wipe 1.5s var(--ease-paint) .3s backwards; }
+  .ab__texas { animation: bloom 1.3s var(--ease-paint) .55s backwards; }
+  .ab__branch {
+    animation:
+      branch-in 1.5s var(--ease) .6s backwards,
+      sway 8s ease-in-out 2.1s infinite alternate;
+  }
+
+  .rv__wave { animation: wipe 1.4s var(--ease-paint) backwards; }
+  .rv__quotes { animation: rise .9s var(--ease) .3s backwards; }
+
+  .cta__wash { animation: wipe 1.3s var(--ease-paint) backwards; }
+  .cta__title { animation: rise .9s var(--ease) .15s backwards; }
+  .cta__body { animation: rise .9s var(--ease) .25s backwards; }
+  .cta__flower {
+    animation:
+      bloom 1.3s var(--ease-paint) .3s backwards,
+      sway 7.5s ease-in-out 1.6s infinite alternate;
+  }
+
+  .site-footer > * { animation: rise .8s var(--ease) backwards; }
+  .site-footer > :nth-child(2) { animation-delay: .08s; }
+  .site-footer > :nth-child(3) { animation-delay: .16s; }
+  .site-footer > :nth-child(n+4) { animation-delay: .24s; }
+
+  /* ---- Layer depth: scroll-linked drift where the browser can do it
+     natively (no JS, no scroll hijacking). Elsewhere the art stays put. ---- */
+  @supports (animation-timeline: scroll()) {
+    .hero__portrait img {
+      --dy1: 60px;
+      animation: settle 1.8s var(--ease) backwards, drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100vh;
+    }
+    .hero__morro {
+      --dy1: -36px;
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .ab__clouds {
+      --dy0: 36px; --dy1: -36px;
+      animation: bloom 1.8s var(--ease-paint) .1s backwards, drift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+    .ab__texas {
+      --dy0: 22px; --dy1: -22px;
+      animation: bloom 1.3s var(--ease-paint) .55s backwards, drift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+    .rv__wave {
+      --dx0: -28px; --dx1: 14px;
+      animation: wipe 1.4s var(--ease-paint) backwards, drift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+  }
+
+  /* ---- Interactions ---- */
+  .site-header.is-open .site-nav { animation: rise .35s var(--ease) backwards; }
+  .site-header.is-open .site-nav__links li { animation: fade .4s ease backwards; }
+  .site-header.is-open .site-nav__links li:nth-child(2) { animation-delay: .04s; }
+  .site-header.is-open .site-nav__links li:nth-child(3) { animation-delay: .08s; }
+  .site-header.is-open .site-nav__links li:nth-child(4) { animation-delay: .12s; }
+
+  .svc__panel.is-open { animation: rise .45s var(--ease) backwards; }
+  .ab__more.is-open { animation: rise .5s var(--ease) backwards; }
+  .rv__slide.is-active { animation: fade .6s ease backwards; }
+  .contact[open] { animation: rise .4s var(--ease) backwards; }
+  .contact[open]::backdrop { animation: fade .3s ease backwards; }
+}
+
+/* Desktop nav: a painted azafrán-to-flamboyán stroke instead of a hairline,
+   also marking the section currently in view. */
+@container page (min-width: 960px) {
+  .site-nav__links a::after {
+    height: 3px;
+    border-radius: 3px 1px 2px 3px;
+    background: linear-gradient(90deg, var(--azafran), var(--flamboyan) 70%, var(--flamboyan-700));
+    transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+  }
+  .site-nav__links a.is-current::after { transform: scaleX(1); }
+}
+
+@media print {
+  *, *::before, *::after { animation: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: .01ms !important;

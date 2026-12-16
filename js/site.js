@@ -121,3 +121,38 @@
     }
   });
 })();
+
+/* ---------- Motion: release section reveals as they come into view ----------
+   CSS holds each section's reveal at its first frame only while <html> has
+   `.motion`, which is added here, so the page is fully visible if this script
+   never runs. Nothing animates for people who prefer reduced motion. */
+(() => {
+  const sections = [...document.querySelectorAll('.svc, .pf, .ab, .rv, .cta, .site-footer')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!sections.length || !('IntersectionObserver' in window) || calm.matches) return;
+
+  document.documentElement.classList.add('motion');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  sections.forEach((s) => io.observe(s));
+})();
+
+/* ---------- Nav: mark the section currently in view (desktop stroke) ---------- */
+(() => {
+  const links = [...document.querySelectorAll('.site-nav__links a[href^="#"]')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const link = byId.get(e.target.id);
+      if (link) link.classList.toggle('is-current', e.isIntersecting);
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  targets.forEach((t) => io.observe(t));
+})();
