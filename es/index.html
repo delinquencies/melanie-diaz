@@ -14,6 +14,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="../css/site.css" />
   <meta name="theme-color" content="#F8F3E8" />
 
@@ -227,9 +228,283 @@
       </div>
     </section>
 
-    <!-- Phase 3: Services, Portfolio, About, Reviews, final booking, footer -->
-    <div class="phase-note" id="services" aria-hidden="true"></div>
+
+    <section class="section svc" id="services" aria-labelledby="svcTitle">
+      <div class="section__head">
+        <p class="eyebrow">Servicios</p>
+        <h2 class="section__title" id="svcTitle">Arte Capilar de Autor</h2>
+      </div>
+      <ul class="svc__list">
+          <li class="svc__item">
+            <button class="svc__btn" type="button" id="svcBtn-cut" aria-expanded="false" aria-controls="svcPanel-cut">
+              <span class="svc__art" aria-hidden="true">
+                <img class="svc__wash" src="../assets/art/wash-azafran.webp" width="380" height="170" alt="" loading="lazy" decoding="async" />
+                <svg class="svc__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27.6 10.4c3.4.9 5.6 3.9 5.6 7.8l2.2 3.2c.3.5.1 1-.5 1.2l-1.6.5c.5.9.4 1.7-.4 2.2.6.8.3 1.8-.7 2.1.3 1.8-.9 2.7-3.2 2.5-.9 0-1.5.6-1.5 1.6v4.8"/>
+<path d="M27.6 10.4c-6.6-1.8-13.4 1.8-14.2 8.2-.4 3.3 1.6 5.2.2 8.1-1.4 2.8-4.4 4.6-2.6 8 1.3 2.6-.8 4.8.6 7.1"/>
+<path d="M22.2 13.6c-3.4 1.6-4.4 5.6-2.4 8.4 1.6 2.3.6 4.4-.9 6"/>
+<path d="M17.4 30.4c2.2-.7 4.2.8 3.9 3-.3 1.8-2.4 2.6-3.8 1.6"/>
+<path d="M14.8 22.2c1.9-.2 3.1 1.6 2.3 3.2"/>
+<path d="M22.6 34.4c.8 2.2.9 4.6.3 7"/></svg>
+              </span>
+              <span class="svc__label">Corte <span>y Forma</span></span>
+            </button>
+          </li>
+          <li class="svc__item">
+            <button class="svc__btn" type="button" id="svcBtn-brush" aria-expanded="false" aria-controls="svcPanel-brush">
+              <span class="svc__art" aria-hidden="true">
+                <img class="svc__wash" src="../assets/art/wash-azafran-2.webp" width="380" height="170" alt="" loading="lazy" decoding="async" />
+                <svg class="svc__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(45 29.5 17.5)"><rect x="24" y="5" width="11" height="19" rx="2.6"/>
+<path d="M27.7 5v19M31.3 5v19M24 9.8h11M24 14.5h11M24 19.2h11" stroke-width="1"/></g>
+<path d="M23.6 23.4 9.6 37.6a2.4 2.4 0 0 0 3.4 3.4l14-14.2"/></svg>
+              </span>
+              <span class="svc__label">Silk <span>Press</span></span>
+            </button>
+          </li>
+          <li class="svc__item">
+            <button class="svc__btn" type="button" id="svcBtn-drop" aria-expanded="false" aria-controls="svcPanel-drop">
+              <span class="svc__art" aria-hidden="true">
+                <img class="svc__wash" src="../assets/art/wash-flamboyan.webp" width="380" height="170" alt="" loading="lazy" decoding="async" />
+                <svg class="svc__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6.5c-5.4 8.2-11.5 15.2-11.5 22a11.5 11.5 0 0 0 23 0c0-6.8-6.1-13.8-11.5-22z"/>
+<path d="M18.6 30.2c.3 3 2.3 5.3 5.2 5.9"/></svg>
+              </span>
+              <span class="svc__label">Tratamientos <span>y Cuidado</span></span>
+            </button>
+          </li>
+          <li class="svc__item">
+            <button class="svc__btn" type="button" id="svcBtn-waves" aria-expanded="false" aria-controls="svcPanel-waves">
+              <span class="svc__art" aria-hidden="true">
+                <img class="svc__wash" src="../assets/art/wash-verde.webp" width="380" height="170" alt="" loading="lazy" decoding="async" />
+                <svg class="svc__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5c4.2-3.6 8.4-3.6 12.6 0s8.4 3.6 12.6 0 6.3-3.6 8.8-1.9"/>
+<path d="M7 24.5c4.2-3.6 8.4-3.6 12.6 0s8.4 3.6 12.6 0 6.3-3.6 8.8-1.9"/>
+<path d="M7 32.5c4.2-3.6 8.4-3.6 12.6 0s8.4 3.6 12.6 0 6.3-3.6 8.8-1.9"/></svg>
+              </span>
+              <span class="svc__label">Textura <span>y Estilo</span></span>
+            </button>
+          </li>
+          <li class="svc__item">
+            <button class="svc__btn" type="button" id="svcBtn-sparkle" aria-expanded="false" aria-controls="svcPanel-sparkle">
+              <span class="svc__art" aria-hidden="true">
+                <img class="svc__wash" src="../assets/art/wash-azafran-3.webp" width="380" height="170" alt="" loading="lazy" decoding="async" />
+                <svg class="svc__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11c.9 7.6 3.4 10.2 11 11-7.6.9-10.1 3.4-11 11-.9-7.6-3.4-10.1-11-11 7.6-.8 10.1-3.4 11-11z"/>
+<path d="M35 6.5c.4 3.4 1.5 4.6 4.9 5-3.4.4-4.5 1.5-4.9 4.9-.4-3.4-1.5-4.5-4.9-4.9 3.4-.4 4.5-1.6 4.9-5z"/>
+<path d="M35.5 31c.3 2.1.9 2.7 3 3-2.1.3-2.7.9-3 3-.3-2.1-.9-2.7-3-3 2.1-.3 2.7-.9 3-3z"/></svg>
+              </span>
+              <span class="svc__label">Primera Visita <span>y Consulta</span></span>
+            </button>
+          </li>
+      </ul>
+      <div class="svc__panels">
+        <div class="svc__panel" id="svcPanel-cut" role="region" aria-labelledby="svcBtn-cut" data-svc-panel>
+          <h3 class="visually-hidden">Corte y Forma</h3>
+          <ul class="menu">
+              <li class="menu__row">
+                <span class="menu__name">Corte rizado en seco <small>Clientas recurrentes</small></span>
+                <span class="menu__meta">1 h · <span class="visually-hidden">Desde </span>$80</span>
+              </li>
+              <li class="menu__row">
+                <span class="menu__name">Corte rizado + Wash &amp; Go <small>Clientas recurrentes</small></span>
+                <span class="menu__meta">1 h 45 min · <span class="visually-hidden">Desde </span>$125</span>
+              </li>
+          </ul>
+          <div class="svc__foot">
+            <p>Precios iniciales · el precio final se confirma en tu cita</p>
+            <a class="link-cta" href="https://book.heygoldie.com/BRUJAS">Reservar <svg class="arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="svc__panel" id="svcPanel-brush" role="region" aria-labelledby="svcBtn-brush" data-svc-panel>
+          <h3 class="visually-hidden">Silk Press</h3>
+          <ul class="menu">
+              <li class="menu__row">
+                <span class="menu__name">Silk Press de autor</span>
+                <span class="menu__meta">1 h 20 min · <span class="visually-hidden">Desde </span>$110</span>
+              </li>
+          </ul>
+          <div class="svc__foot">
+            <p>Precios iniciales · el precio final se confirma en tu cita</p>
+            <a class="link-cta" href="https://book.heygoldie.com/BRUJAS">Reservar <svg class="arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="svc__panel" id="svcPanel-drop" role="region" aria-labelledby="svcBtn-drop" data-svc-panel>
+          <h3 class="visually-hidden">Tratamientos y Cuidado</h3>
+          <ul class="menu">
+              <li class="menu__row">
+                <span class="menu__name">Restauración Olaplex de cuero cabelludo y enlaces <small>Incluye Wash &amp; Go</small></span>
+                <span class="menu__meta">2 h 10 min · <span class="visually-hidden">Desde </span>$170</span>
+              </li>
+          </ul>
+          <div class="svc__foot">
+            <p>Precios iniciales · el precio final se confirma en tu cita</p>
+            <a class="link-cta" href="https://book.heygoldie.com/BRUJAS">Reservar <svg class="arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="svc__panel" id="svcPanel-waves" role="region" aria-labelledby="svcBtn-waves" data-svc-panel>
+          <h3 class="visually-hidden">Textura y Estilo</h3>
+          <ul class="menu">
+              <li class="menu__row">
+                <span class="menu__name">Wash and Go con definición <small>Clientas recurrentes</small></span>
+                <span class="menu__meta">15 min · <span class="visually-hidden">Desde </span>$85</span>
+              </li>
+          </ul>
+          <div class="svc__foot">
+            <p>Precios iniciales · el precio final se confirma en tu cita</p>
+            <a class="link-cta" href="https://book.heygoldie.com/BRUJAS">Reservar <svg class="arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="svc__panel" id="svcPanel-sparkle" role="region" aria-labelledby="svcBtn-sparkle" data-svc-panel>
+          <h3 class="visually-hidden">Primera Visita y Consulta</h3>
+          <ul class="menu">
+              <li class="menu__row">
+                <span class="menu__name">Experiencia rizada de primera vez <small>Lavado completo, corte y estilo</small></span>
+                <span class="menu__meta">2 h 25 min · <span class="visually-hidden">Desde </span>$160</span>
+              </li>
+              <li class="menu__row">
+                <span class="menu__name">Reinicio rizado de primera vez <small>Consulta, detox, hidratación y corte — sin peinado</small></span>
+                <span class="menu__meta">1 h 45 min · <span class="visually-hidden">Desde </span>$135</span>
+              </li>
+              <li class="menu__row">
+                <span class="menu__name">Transformación rizada VIP de primera vez <small>Restauración Olaplex completa + corte</small></span>
+                <span class="menu__meta">2 h 45 min · <span class="visually-hidden">Desde </span>$215</span>
+              </li>
+          </ul>
+          <div class="svc__foot">
+            <p>Precios iniciales · el precio final se confirma en tu cita</p>
+            <a class="link-cta" href="https://book.heygoldie.com/BRUJAS">Reservar <svg class="arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section pf" id="portfolio" aria-labelledby="pfTitle">
+      <p class="eyebrow pf__eyebrow">Portafolio</p>
+      <div class="pf__head">
+        <h2 class="section__title section__title--wine" id="pfTitle">Pelo Real. Gente Real.</h2>
+        <a class="link-cta pf__link" href="https://www.instagram.com/brujassb" target="_blank" rel="noopener" aria-label="Ver más trabajos de Melanie en Instagram (abre Instagram)">Ver portafolio <svg class="arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <ul class="pf__list">
+          <li class="pf__item">
+            <img src="../assets/photos/curls-900.webp" srcset="../assets/photos/curls-560.webp 560w, ../assets/photos/curls-900.webp 900w"
+                 sizes="(min-width: 960px) 31vw, 72vw" width="900" height="1200" alt="Rizos definidos y con volumen, con reflejos dorados, por Melanie" style="object-position:64% 40%"
+                 loading="lazy" decoding="async" />
+          </li>
+          <li class="pf__item">
+            <img src="../assets/photos/curls2-900.webp" srcset="../assets/photos/curls2-560.webp 560w, ../assets/photos/curls2-900.webp 900w"
+                 sizes="(min-width: 960px) 31vw, 72vw" width="900" height="1200" alt="Rizos largos en tirabuzón con dimensión rubia, terminados por Melanie" style="object-position:50% 55%"
+                 loading="lazy" decoding="async" />
+          </li>
+          <li class="pf__item">
+            <img src="../assets/photos/silkpressfinal-900.webp" srcset="../assets/photos/silkpressfinal-560.webp 560w, ../assets/photos/silkpressfinal-900.webp 900w"
+                 sizes="(min-width: 960px) 31vw, 72vw" width="900" height="1200" alt="Silk press liso color cobre con movimiento, por Melanie" style="object-position:50% 45%"
+                 loading="lazy" decoding="async" />
+          </li>
+      </ul>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section ab" id="about" aria-labelledby="abTitle">
+      <div class="ab__text">
+        <p class="eyebrow">Conoce a Melanie</p>
+        <h2 class="section__title section__title--wine ab__title" id="abTitle"><span>La Estilista</span> <span>Detrás de la Silla</span></h2>
+        <p class="ab__lede">Melanie es boricua y lleva toda la vida con sus propios rizos, mucho antes de trabajar en el salón.</p>
+        <div class="ab__more" id="abMore" data-collapsible-more>
+          <p>Lleva dos años de experiencia profesional y muchas clientas contentas; trae esa misma cercanía a cada persona en la silla.</p><p>Con base en Baytown y recibiendo gente de Gran Houston y alrededores, busca una experiencia cálida y personal: cuidado del pelo que se siente casi como un ritual de bienestar—sin prisa, contigo al centro.</p>
+        </div>
+        <button class="link-cta ab__toggle" type="button" aria-expanded="false" aria-controls="abMore"
+                data-more="Lee mi historia" data-less="Ver menos" hidden><span>Lee mi historia</span> <svg class="arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="ab__art" aria-hidden="true">
+        <img class="ab__clouds" src="../assets/art/wash-clouds.webp" width="900" height="460" alt="" loading="lazy" decoding="async" />
+        <img class="ab__texas" src="../assets/art/texas-outline-640.webp" width="640" height="591" alt="" loading="lazy" decoding="async" />
+        <img class="ab__bridge" src="../assets/art/fred-hartman-bridge-1240.webp"
+             srcset="../assets/art/fred-hartman-bridge-640.webp 640w, ../assets/art/fred-hartman-bridge-1240.webp 1240w"
+             sizes="(min-width: 960px) 42vw, 96vw" width="1240" height="620" alt="" loading="lazy" decoding="async" />
+        <img class="ab__branch" src="../assets/art/flamboyan-branch-760.webp" width="760" height="570" alt="" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="section rv" id="reviews" aria-labelledby="rvTitle">
+      <img class="rv__wave" src="../assets/art/atlantic-wave-1100.webp"
+           srcset="../assets/art/atlantic-wave-560.webp 560w, ../assets/art/atlantic-wave-1100.webp 1100w"
+           sizes="(min-width: 960px) 37vw, 70vw" width="1100" height="550" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+      <div class="rv__head">
+        <p class="eyebrow">Reseñas</p>
+        <h2 class="section__title rv__title" id="rvTitle">Amor de Clientas</h2>
+      </div>
+      <div class="rv__quotes" role="group" aria-roledescription="carousel" aria-label="Reseñas de clientas" data-carousel
+           data-prev="Reseña anterior" data-next="Reseña siguiente">
+        <span class="rv__mark" aria-hidden="true">“</span>
+        <div class="rv__track" aria-live="polite">
+            <figure class="rv__slide rv__slide--placeholder" data-slide>
+              <blockquote><p>Aquí aparecerán reseñas aprobadas de clientas.</p></blockquote>
+              <figcaption>— Marcador — pendiente de reseñas de Melanie</figcaption>
+            </figure>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section cta" id="book" aria-labelledby="ctaTitle">
+      <img class="cta__wash" src="../assets/art/wash-band.webp" width="1600" height="300" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img class="cta__flower" src="../assets/art/hibiscus-flower-760.webp" width="760" height="507" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <div class="cta__text">
+        <h2 class="section__title section__title--wine cta__title" id="ctaTitle">¿Lista para tu Próximo Look?</h2>
+        <p class="cta__body">Reserva tu cita y creemos algo que se sienta como tú.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn cta__btn" href="https://book.heygoldie.com/BRUJAS">Reservar cita <svg class="btn__arrow" viewBox="0 0 20 16" aria-hidden="true" focusable="false"><path d="M1 8h16M11 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="cta__ask" href="#contact" data-open-dialog="contact">¿Tienes una pregunta? Escríbele a Melanie</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="ft__emblem" aria-hidden="true">
+      <img src="../assets/art/pelua-silhouette-320.webp" width="320" height="326" alt="" loading="lazy" decoding="async" />
+      <span class="ft__pelua">Pelúa</span>
+    </div>
+    <div class="ft__brand">
+      <p class="eyebrow">Melanie Díaz</p>
+      <p class="ft__tag">Pelo · Cultura · Comunidad</p>
+    </div>
+    <nav class="ft__nav" aria-label="Pie de página">
+      <ul>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#portfolio">Portafolio</a></li>
+            <li><a href="#about">Sobre mí</a></li>
+            <li><a href="#reviews">Reseñas</a></li>
+      </ul>
+    </nav>
+    <ul class="ft__contact">
+      <li><a href="https://www.google.com/maps/search/?api=1&query=77521+Baytown%2C+TX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg><span>Baytown, TX 77521</span></a></li>
+      <li><a href="https://www.instagram.com/brujassb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg><span>@brujassb</span></a></li>
+      <li><a href="https://www.tiktok.com/@rizozs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 3c.3 2.2 1.9 4 4.1 4.3v3.1c-1.7 0-3.3-.5-4.7-1.4v6.1a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.1.1v3.2a2.9 2.9 0 1 0 2.9 2.9V3h2.7z" fill="currentColor"/></svg><span>@rizozs</span></a></li>
+    </ul>
+    <p class="ft__legal">
+      <span>© 2026 Melanie Díaz · Baytown, Texas</span>
+      <a href="../links/">Enlaces — reservas, menú y redes</a>
+      <a href="/" hreflang="en" lang="en">English site</a>
+    </p>
+  </footer>
+
+  <dialog class="contact" id="contact" aria-labelledby="contactTitle">
+    <form class="contact__form" id="contactForm" action="https://formspree.io/f/xgonljwj" method="POST">
+      <button class="contact__close" type="button" data-close-dialog aria-label="Cerrar">×</button>
+      <h2 class="contact__title" id="contactTitle">Escríbele a Melanie</h2>
+      <p class="contact__intro">Melanie te responderá lo antes posible.</p>
+      <input type="hidden" name="_subject" value="Nueva consulta desde el sitio de Melanie Diaz" />
+      <label>Nombre<input name="name" type="text" required autocomplete="name" /></label>
+      <label>Correo<input name="email" type="email" required autocomplete="email" /></label>
+      <label>Teléfono<input name="phone" type="tel" autocomplete="tel" /></label>
+      <label>Servicio<select name="service"><option value="">Elige un servicio</option><option>Corte rizado en seco</option><option>Corte rizado + Wash &amp; Go</option><option>Silk Press de autor</option><option>Restauración Olaplex de cuero cabelludo y enlaces</option><option>Wash and Go con definición</option><option>Experiencia rizada de primera vez</option><option>Reinicio rizado de primera vez</option><option>Transformación rizada VIP de primera vez</option></select></label>
+      <label>Mensaje<textarea name="message" rows="4" required placeholder="Cuéntale a Melanie sobre tu pelo y lo que buscas."></textarea></label>
+      <button class="btn contact__send" type="submit">Enviar mensaje</button>
+      <p class="contact__status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
 
 </div>
 </body>
